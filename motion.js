@@ -1,3 +1,13 @@
+(()=>{const h=document.querySelector('header'),b=h.querySelector('.burger'),m=h.querySelector('nav');
+const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);if(o){h.classList.add('solid');h.classList.remove('away')}else if(scrollY<10)h.classList.remove('solid')};
+b.addEventListener('click',()=>set(!m.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('click',e=>{if(!h.contains(e.target))set(false)});
+m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+let last=scrollY;addEventListener('scroll',()=>{const y=Math.max(scrollY,0),d=y-last;if(Math.abs(d)<6&&y>10)return;last=y;
+if(m.classList.contains('open'))set(false);
+h.classList.toggle('solid',y>10);h.classList.toggle('away',d>0&&y>120)},{passive:true});
+h.addEventListener('focusin',()=>h.classList.remove('away'));h.classList.toggle('solid',scrollY>10)})();
 (()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const els=document.querySelectorAll('.pins figure,.card,.film,.head,.split>div,.split>img,.chips span');
 if(!still&&'IntersectionObserver' in window){document.documentElement.classList.add('js');
